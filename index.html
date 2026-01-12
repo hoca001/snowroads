@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kar Yolları</title>
+<style>
+  body {
+    margin: 0;
+    background: #0b1d2a;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+  canvas {
+    display: block;
+    margin: auto;
+    background: #1e2f3f;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="game" width="400" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let car = {
+  x: 180,
+  y: 450,
+  w: 40,
+  h: 70,
+  speed: 5
+};
+
+let roadLines = [];
+let speed = 4;
+let score = 0;
+
+for (let i = 0; i < 10; i++) {
+  roadLines.push({ x: 195, y: i * 70 });
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft" && car.x > 100) car.x -= car.speed;
+  if (e.key === "ArrowRight" && car.x < 260) car.x += car.speed;
+});
+
+function drawRoad() {
+  ctx.fillStyle = "#2b3e50";
+  ctx.fillRect(80, 0, 240, 600);
+
+  ctx.fillStyle = "white";
+  roadLines.forEach(l => {
+    ctx.fillRect(l.x, l.y, 10, 40);
+    l.y += speed;
+    if (l.y > 600) l.y = -40;
+  });
+}
+
+function drawCar() {
+  ctx.fillStyle = "#cfd8dc";
+  ctx.fillRect(car.x, car.y, car.w, car.h);
+  ctx.fillStyle = "black";
+  ctx.fillRect(car.x + 5, car.y + 10, 30, 10);
+}
+
+function drawScore() {
+  ctx.fillStyle = "white";
+  ctx.fillText("Skor: " + score, 10, 20);
+}
+
+function gameLoop() {
+  ctx.clearRect(0, 0, 400, 600);
+  drawRoad();
+  drawCar();
+  drawScore();
+  score++;
+  requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+</script>
+
+</body>
+</html>
